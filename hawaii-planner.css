@@ -28,3 +28,24 @@ h1,h2,h3{font:normal 36px/1.12 Georgia;margin:8px 0 14px}h1{font-size:52px}h3{fo
 .guide li{margin:6px 0;padding-left:4px}
 .guide li::marker{color:#14665e;font-weight:bold}
 .guide p{border-top:1px solid #dce5de;padding-top:10px;margin-bottom:0;font-size:14px}
+
+/* Island print and sunset illustration */
+@media screen {
+ body{background-image:linear-gradient(#f7f5ebdf,#f7f5ebdf),url("island-print.svg")}
+ header{
+  --edge:max(4%,calc(50% - 580px));
+  --sun:clamp(96px,21vw,184px);
+  position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+  min-height:calc(var(--sun) + 36px);
+  padding:22px calc(var(--edge) + var(--sun) + 16px) 22px var(--edge);
+  background:linear-gradient(105deg,#083b39f5 10%,#084441e8 42%,#124c498c),url("island-print.svg") center / 180px 120px,#124c49;
+  border-bottom:4px solid #f7b444
+ }
+ header::after{content:"";position:absolute;right:var(--edge);top:50%;transform:translateY(-50%);width:var(--sun);height:var(--sun);border-radius:50%;background:url("hula-sun.png") center / 103%;box-shadow:0 0 0 4px #073f3c,0 0 0 5px #fbd18d80}
+ header small{color:#ffda97}
+ @media(max-width:600px){
+  header{font-size:13px;--sun:clamp(82px,26vw,130px)}
+  header small{font-size:10px}
+  header h1{font-size:clamp(29px,8vw,40px)}
+ }
+}

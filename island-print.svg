@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="96" viewBox="0 0 144 96">
+<defs>
+<pattern id="band" width="36" height="96" patternUnits="userSpaceOnUse">
+<path fill="#71b8a1" d="M0 3h16L0 15zm20 0h16L20 15zM0 93h16L0 81zm20 0h16L20 81z"/>
+<path fill="none" stroke="#71b8a1" stroke-width="2" d="M0 18h36M0 78h36"/>
+</pattern>
+<g id="flower" fill="#71b8a1">
+<path id="leaf" d="M0 -3Q-12 -14 0 -25Q12 -14 0 -3"/>
+<use href="#leaf" transform="rotate(90)"/><use href="#leaf" transform="rotate(180)"/><use href="#leaf" transform="rotate(270)"/>
+<circle r="2.5" fill="#ffc673"/>
+</g>
+</defs>
+<path fill="url(#band)" d="M0 0H144V96H0z"/>
+<use href="#flower" x="36" y="48"/><use href="#flower" x="108" y="48"/>
+<path fill="none" stroke="#71b8a1" stroke-width="3" d="M-36 21L0 48 36 21 72 48 108 21 144 48 180 21M-36 75L0 48 36 75 72 48 108 75 144 48 180 75"/>
+<path fill="#ffc673" d="M0 25l18 0L0 39zm72 0h18L72 39zm0 46H54l18-14zm72 0h-18l18-14z"/>
+</svg>
