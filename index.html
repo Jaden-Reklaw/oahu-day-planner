@@ -1,0 +1,17 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name="robots" content="noindex,nofollow"><meta name=viewport content="width=device-width,initial-scale=1"><title>Oʻahu • Island planner</title>
+<link rel="stylesheet" href="./hawaii-planner.css">
+<body>
+<header><small>OʻAHU GUIDE　 /　 JAN 2 – 10, 2027</small><h1>Oʻahu, day by day</h1>Choose a day to explore. Edits stay on your device.</header>
+<main><div class="row bar"><div class="row tools"><a class="link" href="./hawaii-suggestions.html">More ideas by region →</a><button id="printDay">Print day</button><button id="exportPlan">Export plan</button><button id="importPlan">Import</button><input hidden id=file type=file accept=".json"><button id="reset">Reset</button></div><small id=status></small></div>
+
+<div id=updates></div><nav id=days></nav><div id=overview><section>Open index.html in a browser with hawaii-planner.js and hawaii-planner.css in the same folder for interactive forecasts and daily plans.
+<p><a href="https://www.weather.gov/hfo/">Honolulu weather</a> · <a href="https://www.honolulupd.org/information/traffic-information-page">Oʻahu traffic reports</a></p></section></div>
+<div class=grid><div><div id=plan></div><button class=hideprint id="browseStops">+ Browse choices</button></div>
+<aside id=library><div class=map id=map></div><p class=muted>Approximate locations · tap a dot to inspect stops there. Use street directions for navigation.</p>
+<div class="row bar"><h2>Pick a stop</h2><select aria-label=Region id=area></select></div>
+<div id=tabs class=row></div><p class=row><input type=search placeholder="Find a place…" aria-label=Search id=search><select aria-label=Filter id=filter><option>All interests</option><option>Family picks</option><option>Rain backup</option><option>Free</option><option>Must do</option><option>Review</option></select></p>
+<div id=message></div><div id=results></div></aside></div>
+<footer><details class=box><summary>Open questions & places on hold</summary><div id=questions></div></details>
+<details class=box><summary>Planning notes & family tips</summary><p>Only the family list and selected branches are included. Meal labels indicate ideas, including grocery stops. Verify serving times, holiday closures, parking and accessibility. $ to $$$ are relative estimates. Allow driving time, lunch, a nap and restroom breaks between stops. Start early for limited beach lots.</p><p>The family suggests avoiding freeway drives from 7:30–10 AM and 3–6:30 PM. Pack snorkel gear or allow shopping time. ABC Stores for boogie boards and musubi.</p><p>Old memories are unverified. Follow posted closures and lifeguard advice. Avoid exposed rocks, flooded trails and winter surf. Review-only entries are excluded from routes. Map is a schematic. Weather requires internet. Traffic opens in a new tab.</p></details></footer></main>
+<script src="./hawaii-planner.js"></script>
+</body></html>
