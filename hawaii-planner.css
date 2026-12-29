@@ -50,3 +50,26 @@ h1,h2,h3{font:normal 36px/1.12 Georgia;margin:8px 0 14px}h1{font-size:52px}h3{fo
  }
 }
 header h1{text-wrap:balance}
+
+@media screen {
+ html{scroll-padding-top:78px}
+ .dayActions{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;background:#fffefa;border:1px solid #cedad3;border-radius:14px;padding:8px;box-shadow:0 4px 12px #163e3612;margin-bottom:14px}
+ .dayActions button,#guideBrowse,#results .on{min-height:44px;font-weight:650}
+ #viewDay{border:0;background:transparent}
+ #guideBrowse{padding:4px 10px}
+ #choices:focus,#plan article:focus{outline:2px solid #168470;outline-offset:4px;border-radius:12px}
+ .addedNotice{color:#12534c;font-weight:650;background:#e0f2e6;padding:10px;border-radius:8px}
+ .grid>*{min-width:0}
+ #results{scroll-padding-top:8px}
+ @media(max-width:800px){
+  #tabs button,.tools button{min-height:44px}
+  input,select{font-size:16px;min-height:44px}
+  #area{flex:1;min-width:145px}
+  #tabs{margin-top:12px}
+  #tabs button{flex-grow:1}
+  #search{width:100%}
+  #filter{width:100%}
+  #choices h2{font-size:24px;margin:0}
+ }
+ @media(max-width:370px){.dayActions{padding:4px}.dayActions button{font-size:13px;padding:6px}}
+}

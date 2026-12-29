@@ -18,14 +18,31 @@ $('file').onchange=async e=>{try{let next=validate(JSON.parse(await e.target.fil
 function resetPlan(){if(confirm('Reset all days and priorities?')){s=fresh();save();choose(0)}}
 const current=()=>s.days[day],opt=(values,selected)=>values.map((x,i)=>`<option value="${i}" ${selected===i?'selected':''}>${x}</option>`).join(''),regions=r=>Object.entries(R).map(([k,v])=>`<option value="${k}" ${r===k?'selected':''}>${v}</option>`).join(''),link=(u,t)=>`<a target="_blank" rel="noopener" href="${u}">${t} ↗</a>`,addr=p=>p.a.includes(', HI')?p.a:p.a+', HI',food=p=>/^[BLD]+$/.test(p.c),meal=p=>p.i===45?"Breakfast · Lunch · Dinner · Snack":food(p)?[...p.c].map(k=>({B:'Breakfast',L:'Lunch',D:'Dinner'})[k]).join(' · '):p.c;
 function choose(i){day=i;cat='All';focusIds=[];$('area').innerHTML=regions(current().r)+'<option value="*">Whole island</option>';$('search').value='';$('filter').selectedIndex=0;draw();const tabs=$('days'),tab=tabs.children[i];tabs.scrollLeft+=tab.getBoundingClientRect().left-tabs.getBoundingClientRect().left+(tab.offsetWidth-tabs.clientWidth)/2}
-function browse(){ $('library').scrollIntoView({behavior:'smooth'}) }
+function jumpTo(element){
+ element.tabIndex=-1;
+ element.focus({preventScroll:true});
+ element.scrollIntoView({block:'start'});
+}
+function browse(){jumpTo($('choices'))}
+$('guideBrowse').onclick=browse;
+$('viewDay').onclick=()=>jumpTo($('days'));
 function edit(){save();draw()}
 function swap(i){if(i===day)return;[s.days[i],s.days[day]]=[current(),s.days[i]];save();choose(day)}
 function move(j,i){let a=current().stops;if(i<0||i>=a.length)return;a.splice(i,0,a.splice(j,1)[0]);edit()}
 function transfer(j,i){if(day===i)return;s.days[i].stops.push(current().stops.splice(j,1)[0]);edit()}
 function replaceStop(j,i){if(i<0)return;let a=current().stops[j];a.id=i;a.done=false;edit()}
 function alternatives(j,p){let time=current().stops[j].t,slot=time?(time<'10:30'?'B':time<'16:00'?'L':'D'):p.c[0];let options=P.filter(q=>q.i!==p.i&&q.r===p.r&&(food(p)?food(q)&&q.c.includes(slot):q.c===p.c));return options.length?'<select aria-label="Replace stop" onchange="replaceStop('+j+',+this.value)"><option value="-1">Swap '+(food(p)?({B:'breakfast',L:'lunch',D:'dinner'})[slot]:p.c.toLowerCase())+'…</option>'+options.map(q=>'<option value="'+q.i+'">'+q.name+'</option>').join('')+'</select>':''}
-function add(id){current().stops.push({id,t:'',done:false});edit();$('status').textContent='Added to '+labels[day];$('message').insertAdjacentHTML('afterbegin','<button onclick="document.getElementById(\'plan\').scrollIntoView()">View updated day ↑</button>')}
+function add(id){
+ current().stops.push({id,t:'',done:false});
+ edit();
+ const stop=$('plan').lastElementChild;
+ const notice=document.createElement('p');
+ notice.className='addedNotice';
+ notice.setAttribute('role','status');
+ notice.textContent='✓ Added to '+labels[day]+'. Choose a time below.';
+ stop.prepend(notice);
+ jumpTo(stop);
+}
 function details(p){return `<p>${p.c==='Review'||p.c==='Drive'?p.a:link('https://www.google.com/maps/search/?api=1&query='+enc(addr(p)),p.a)}</p><div class=muted>${p.note} ${p.url?link(p.url,'Check site'):''}</div>`}
 function card(p,j=-1){let x=current().stops[j];return `<article class="${x?.done?'done':''} ${focusIds.includes(p.i)?'focus':''}" ${x?'draggable=true ondragstart="drag='+j+'" ondragover="event.preventDefault()" ondrop="event.preventDefault();move(drag,'+j+')"':''}>
 <div class="row bar"><small>${R[p.r]} / ${meal(p)}</small><small>${p.m?p.m+' min · ':''}${p.cost}</small></div>
@@ -35,6 +52,7 @@ ${x?`<p><input aria-label="Time" type=time value="${x.t}" onchange="current().st
 ${x?`${alternatives(j,p)}<button aria-label="Earlier" onclick="move(${j},${j-1})">↑</button><button aria-label="Later" onclick="move(${j},${j+1})">↓</button><select aria-label="Move to day" onchange="transfer(${j},+this.value)">${opt(labels,day)}</select><button onclick="current().stops.splice(${j},1);edit()">Remove</button>`:p.c==='Review'?'Review only':`<button class=on onclick="add(${p.i})">${current().stops.some(a=>a.id===p.i)?'Add again':'+ Add to day'}</button>`}</div></article>`}
 function route(d){let a=[day===0?airport:home,...d.stops.filter(x=>x.id!==41).map(x=>addr(P[x.id===52?51:x.id])),day===7?airport:home].filter((x,i,a)=>x!==a[i-1]),out=[];for(let i=0;i<a.length-1;i+=4){let b=a.slice(i,i+5);out.push(link('https://www.google.com/maps/dir/?api=1&origin='+enc(b[0])+'&destination='+enc(b.at(-1))+'&travelmode=driving&waypoints='+enc(b.slice(1,-1).join('|')),'Drive'+(a.length>5?' · leg '+(out.length+1):'')))}return out.join('　')}
 function draw(){
+ $('viewDay').textContent='↑ '+labels[day]+' · '+current().stops.length+' stops';
  const missing=[66,67].filter(id=>!s.days.some(d=>d.stops.some(x=>x.id===id)));
  $('updates').innerHTML=missing.map(id=>'<button onclick="insertVisit('+id+')">Add '+P[id].name+' · '+(id===66?'Mon 4':'Fri 8')+'</button>').join(' ');
 let d=current(),r=d.r,[y,x]=coords[r],ids=d.stops.map(a=>a.id),mins=ids.reduce((a,i)=>a+P[i].m,0);
