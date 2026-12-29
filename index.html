@@ -2,7 +2,18 @@
 <link rel="stylesheet" href="./hawaii-planner.css">
 <body>
 <header><small>OʻAHU GUIDE　 /　 JAN 2 – 10, 2027</small><h1>Oʻahu, day by day</h1>Choose a day to explore. Edits stay on your device.</header>
-<main><div class="row bar"><div class="row tools"><a class="link" href="./hawaii-suggestions.html">More ideas by region →</a><button id="printDay">Print day</button><button id="exportPlan">Export plan</button><button id="importPlan">Import</button><input hidden id=file type=file accept=".json"><button id="reset">Reset</button></div><small id=status></small></div>
+<main>
+<details class="box hideprint guide" open>
+<summary>How to use this planner</summary>
+<ol>
+<li><strong>Pick a day.</strong> Swipe across the dates below and tap one to see the plan, weather and traffic links.</li>
+<li><strong>Find a stop.</strong> Tap <b>+ Browse choices</b> below the day's stops. Pick a category like <b>Lunch</b> or <b>Hike</b>, then tap <b>+ Add to day</b>.</li>
+<li><strong>Make it yours.</strong> Tap a time to change it. Use ↑ and ↓ to reorder stops, or choose <b>Remove</b> to take one off your day.</li>
+<li><strong>Get directions.</strong> Tap an address for one stop or <b>Drive</b> for the route in Google Maps. If there are several legs, start with leg 1.</li>
+</ol>
+<p><strong>Your changes stay in this browser.</strong> Everyone else keeps their own plan. To share yours, tap <b>Export plan</b> and send the file. Choosing <b>Import</b> replaces the recipient’s plan after they confirm.</p>
+</details>
+<div class="row bar"><div class="row tools"><a class="link" href="./hawaii-suggestions.html">More ideas by region →</a><button id="printDay">Print day</button><button id="exportPlan">Export plan</button><button id="importPlan">Import</button><input hidden id=file type=file accept=".json"><button id="reset">Reset</button></div><small id=status></small></div>
 
 <div id=updates></div><nav id=days></nav><div id=overview><section>Open index.html in a browser with hawaii-planner.js and hawaii-planner.css in the same folder for interactive forecasts and daily plans.
 <p><a href="https://www.weather.gov/hfo/">Honolulu weather</a> · <a href="https://www.honolulupd.org/information/traffic-information-page">Oʻahu traffic reports</a></p></section></div>

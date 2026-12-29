@@ -22,3 +22,9 @@ h1,h2,h3{font:normal 36px/1.12 Georgia;margin:8px 0 14px}h1{font-size:52px}h3{fo
 .ideas article p{margin:16px 0 22px}
 .ideas article .row{margin-top:auto;gap:18px;border-top:1px solid #dce5de;padding-top:12px;font-size:14px}
 @media(max-width:760px){.ideas .pair{grid-template-columns:1fr}.ideas h2{font-size:26px}}
+
+.guide summary{font-size:18px;color:#14665e}
+.guide ol{padding-left:1.5em;margin:10px 0}
+.guide li{margin:6px 0;padding-left:4px}
+.guide li::marker{color:#14665e;font-weight:bold}
+.guide p{border-top:1px solid #dce5de;padding-top:10px;margin-bottom:0;font-size:14px}
